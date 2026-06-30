@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#f7c5d0">
+<title>Rupam & Rishika 💕</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Nunito:wght@400;600;700&display=swap');
+
+  :root {
+    --rose:       #e8849a;
+    --rose-light: #f7c5d0;
+    --rose-pale:  #fdeef2;
+    --blush:      #fdf0f4;
+    --mauve:      #c47a8a;
+    --mauve-dark: #9d5a6a;
+    --cream:      #fff8fa;
+    --text:       #4a2530;
+    --text-soft:  #7a4a55;
+    --white:      #ffffff;
+    --shadow:     rgba(200,100,120,0.15);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--blush);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    background: linear-gradient(135deg, var(--rose) 0%, var(--mauve) 100%);
+    color: white;
+    text-align: center;
+    padding: 24px 16px 20px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 4px 20px var(--shadow);
+  }
+  .header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+  }
+  .header p { font-size: 0.82rem; opacity: 0.9; margin-top: 2px; }
+
+  /* ── NAV ── */
+  .nav {
+    display: flex;
+    background: var(--white);
+    border-bottom: 2px solid var(--rose-light);
+    overflow-x: auto;
+    scrollbar-width: none;
+    position: sticky;
+    top: 88px;
+    z-index: 99;
+  }
+  .nav::-webkit-scrollbar { display: none; }
+  .nav-btn {
+    flex: 1;
+    min-width: 72px;
+    padding: 10px 8px 8px;
+    border: none;
+    background: none;
+    cursor: pointer;
+    font-size: 0.68rem;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 600;
+    color: var(--text-soft);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    transition: all 0.2s;
+    border-bottom: 3px solid transparent;
+  }
+  .nav-btn .icon { font-size: 1.3rem; }
+  .nav-btn.active { color: var(--rose); border-bottom-color: var(--rose); }
+
+  /* ── MAIN ── */
+  main { padding: 16px; max-width: 480px; margin: 0 auto; }
+  .page { display: none; animation: fadeIn 0.3s ease; }
+  .page.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* ── CARDS ── */
+  .card {
+    background: var(--white);
+    border-radius: 20px;
+    padding: 20px;
+    margin-bottom: 14px;
+    box-shadow: 0 4px 16px var(--shadow);
+    border: 1px solid var(--rose-pale);
+  }
+  .card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: var(--mauve-dark);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* ── BUTTONS ── */
+  .btn {
+    display: inline-block;
+    padding: 11px 22px;
+    border-radius: 50px;
+    border: none;
+    cursor: pointer;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    transition: all 0.2s;
+    text-align: center;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--rose), var(--mauve));
+    color: white;
+    box-shadow: 0 4px 12px var(--shadow);
+  }
+  .btn-primary:active { transform: scale(0.97); }
+  .btn-outline {
+    background: transparent;
+    border: 2px solid var(--rose);
+    color: var(--rose);
+  }
+  .btn-full { display: block; width: 100%; margin-top: 12px; }
+
+  /* ── LOVE MESSAGES ── */
+  .message-box {
+    background: linear-gradient(135deg, var(--rose-pale), #fff0f5);
+    border-radius: 16px;
+    padding: 20px;
+    text-align: center;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.05rem;
+    color: var(--mauve-dark);
+    line-height: 1.65;
+    min-height: 90px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 12px;
+    border: 1px solid var(--rose-light);
+  }
+  .sender-tag {
+    display: inline-block;
+    background: var(--rose-light);
+    color: var(--mauve-dark);
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 3px 12px;
+    border-radius: 20px;
+    margin-bottom: 10px;
+  }
+
+  /* ── MOOD ── */
+  .mood-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .mood-btn {
+    background: var(--rose-pale);
+    border: 2px solid transparent;
+    border-radius: 14px;
+    padding: 14px 8px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'Nunito', sans-serif;
+  }
+  .mood-btn .mood-emoji { font-size: 1.8rem; display: block; }
+  .mood-btn .mood-label { font-size: 0.72rem; color: var(--text-soft); margin-top: 4px; font-weight: 600; }
+  .mood-btn.selected, .mood-btn:active {
+    border-color: var(--rose);
+    background: var(--rose-light);
+    transform: scale(1.05);
+  }
+  .mood-note {
+    width: 100%;
+    border: 1.5px solid var(--rose-light);
+    border-radius: 12px;
+    padding: 12px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.9rem;
+    color: var(--text);
+    resize: none;
+    outline: none;
+    min-height: 70px;
+    background: var(--cream);
+  }
+  .mood-note:focus { border-color: var(--rose); }
+  .mood-history { margin-top: 8px; }
+  .mood-entry {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    background: var(--rose-pale);
+    border-radius: 12px;
+    margin-bottom: 8px;
+    font-size: 0.82rem;
+  }
+  .mood-entry-emoji { font-size: 1.4rem; }
+  .mood-entry-info { flex: 1; }
+  .mood-entry-who { font-weight: 700; color: var(--rose); font-size: 0.75rem; }
+  .mood-entry-note { color: var(--text-soft); }
+  .mood-entry-time { font-size: 0.7rem; color: var(--text-soft); opacity: 0.7; }
+
+  /* ── QUIZ ── */
+  .quiz-question {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 14px;
+    line-height: 1.5;
+  }
+  .quiz-options { display: flex; flex-direction: column; gap: 9px; }
+  .quiz-opt {
+    background: var(--rose-pale);
+    border: 2px solid var(--rose-light);
+    border-radius: 14px;
+    padding: 12px 16px;
+    cursor: pointer;
+    font-size: 0.88rem;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 600;
+    color: var(--text);
+    text-align: left;
+    transition: all 0.2s;
+  }
+  .quiz-opt:active { transform: scale(0.98); }
+  .quiz-opt.correct { background: #d4edda; border-color: #28a745; color: #155724; }
+  .quiz-opt.wrong { background: #f8d7da; border-color: #dc3545; color: #721c24; }
+  .quiz-opt.reveal { background: #d4edda; border-color: #28a745; color: #155724; }
+  .quiz-result {
+    text-align: center;
+    padding: 16px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    border-radius: 14px;
+    margin-top: 12px;
+  }
+  .quiz-score-display {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    color: var(--rose);
+    text-align: center;
+    margin: 8px 0;
+  }
+  .quiz-progress {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
+  .quiz-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--rose-light);
+  }
+  .quiz-dot.done { background: var(--rose); }
+  .quiz-dot.current { background: var(--mauve); }
+
+  /* ── COUNTDOWN ── */
+  .countdown-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin: 12px 0;
+  }
+  .countdown-block {
+    background: linear-gradient(135deg, var(--rose), var(--mauve));
+    border-radius: 14px;
+    padding: 12px 6px;
+    text-align: center;
+    color: white;
+  }
+  .countdown-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    line-height: 1;
+  }
+  .countdown-label { font-size: 0.65rem; opacity: 0.85; margin-top: 3px; font-weight: 600; }
+  .anniversary-input {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1.5px solid var(--rose-light);
+    border-radius: 12px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.9rem;
+    outline: none;
+    color: var(--text);
+    background: var(--cream);
+    margin-bottom: 10px;
+  }
+  .anniversary-input:focus { border-color: var(--rose); }
+
+  /* ── REACTIONS ── */
+  .reaction-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+  .reaction-card {
+    border-radius: 18px;
+    padding: 18px 12px;
+    text-align: center;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: all 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .reaction-card:active { transform: scale(0.96); }
+  .reaction-card .r-emoji { font-size: 2rem; display: block; margin-bottom: 6px; }
+  .reaction-card .r-label { font-size: 0.78rem; font-weight: 700; }
+  .reaction-miss { background: #fce4ec; border-color: #f06292; color: #880e4f; }
+  .reaction-love { background: #fce4ec; border-color: #e91e63; color: #880e4f; }
+  .reaction-kiss { background: #f3e5f5; border-color: #ce93d8; color: #4a148c; }
+  .reaction-naughty { background: #fff3e0; border-color: #ffb74d; color: #e65100; }
+  .reaction-card .r-count {
+    position: absolute;
+    top: 8px; right: 10px;
+    background: var(--rose);
+    color: white;
+    font-size: 0.65rem;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 20px;
+  }
+  .reaction-log {
+    margin-top: 14px;
+    max-height: 180px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+  }
+  .reaction-log-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    border-radius: 12px;
+    background: var(--rose-pale);
+    margin-bottom: 6px;
+    font-size: 0.8rem;
+  }
+  .reaction-log-item .rl-emoji { font-size: 1.2rem; }
+  .reaction-log-item .rl-info { flex: 1; }
+  .reaction-log-item .rl-who { font-weight: 700; color: var(--rose); font-size: 0.72rem; }
+  .reaction-log-item .rl-time { font-size: 0.68rem; color: var(--text-soft); opacity: 0.7; }
+
+  /* ── POPUP TOAST ── */
+  .toast {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%) translateY(80px);
+    background: linear-gradient(135deg, var(--rose), var(--mauve));
+    color: white;
+    padding: 12px 24px;
+    border-radius: 50px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    z-index: 9999;
+    box-shadow: 0 8px 24px rgba(200,100,120,0.35);
+    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    white-space: nowrap;
+    pointer-events: none;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  /* ── WHO SECTION ── */
+  .who-toggle {
+    display: flex;
+    background: var(--rose-pale);
+    border-radius: 50px;
+    padding: 3px;
+    margin-bottom: 14px;
+  }
+  .who-btn {
+    flex: 1;
+    padding: 8px;
+    border: none;
+    border-radius: 50px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-size: 0.82rem;
+    cursor: pointer;
+    background: transparent;
+    color: var(--text-soft);
+    transition: all 0.2s;
+  }
+  .who-btn.active {
+    background: linear-gradient(135deg, var(--rose), var(--mauve));
+    color: white;
+    box-shadow: 0 2px 8px var(--shadow);
+  }
+
+  /* ── HEART FLOAT ── */
+  .heart-float {
+    position: fixed;
+    font-size: 1.5rem;
+    pointer-events: none;
+    z-index: 9998;
+    animation: floatUp 1.2s ease forwards;
+  }
+  @keyframes floatUp {
+    0%   { opacity: 1; transform: translateY(0) scale(1); }
+    100% { opacity: 0; transform: translateY(-120px) scale(1.4); }
+  }
+
+  /* ── SPECIAL DATES LIST ── */
+  .date-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 14px;
+    background: var(--rose-pale);
+    border-radius: 14px;
+    margin-bottom: 8px;
+  }
+  .date-item .di-icon { font-size: 1.4rem; }
+  .date-item .di-info { flex: 1; }
+  .date-item .di-name { font-weight: 700; font-size: 0.88rem; }
+  .date-item .di-date { font-size: 0.75rem; color: var(--text-soft); }
+  .date-item .di-days {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--rose);
+    text-align: right;
+  }
+  .add-date-form { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+  .add-date-form input, .add-date-form select {
+    padding: 10px 14px;
+    border: 1.5px solid var(--rose-light);
+    border-radius: 12px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.88rem;
+    background: var(--cream);
+    color: var(--text);
+    outline: none;
+  }
+  .add-date-form input:focus, .add-date-form select:focus { border-color: var(--rose); }
+  .show-add-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: none;
+    border: 2px dashed var(--rose-light);
+    border-radius: 14px;
+    padding: 10px 14px;
+    width: 100%;
+    cursor: pointer;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.85rem;
+    color: var(--text-soft);
+    font-weight: 600;
+    transition: all 0.2s;
+  }
+  .show-add-btn:hover { border-color: var(--rose); color: var(--rose); }
+
+  .section-sub {
+    font-size: 0.78rem;
+    color: var(--text-soft);
+    margin-bottom: 12px;
+  }
+  .empty-state {
+    text-align: center;
+    padding: 20px;
+    color: var(--text-soft);
+    font-size: 0.85rem;
+  }
+  .empty-state .es-icon { font-size: 2.5rem; margin-bottom: 8px; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>💕 Rupam & Rishika</h1>
+  <p id="header-date">Our little world ✨</p>
+</div>
+
+<nav class="nav">
+  <button class="nav-btn active" onclick="showPage('messages')">
+    <span class="icon">💌</span>Messages
+  </button>
+  <button class="nav-btn" onclick="showPage('reactions')">
+    <span class="icon">😘</span>Feelings
+  </button>
+  <button class="nav-btn" onclick="showPage('mood')">
+    <span class="icon">🌸</span>Mood
+  </button>
+  <button class="nav-btn" onclick="showPage('quiz')">
+    <span class="icon">❓</span>Quiz
+  </button>
+  <button class="nav-btn" onclick="showPage('dates')">
+    <span class="icon">📅</span>Dates
+  </button>
+</nav>
+
+<main>
+
+  <!-- ══ MESSAGES PAGE ══ -->
+  <div class="page active" id="page-messages">
+    <div class="card">
+      <div class="card-title">💌 Daily Love Message</div>
+      <div class="who-toggle">
+        <button class="who-btn active" onclick="switchWho('R', this)">💙 Rupam</button>
+        <button class="who-btn" onclick="switchWho('Ri', this)">🌸 Rishika</button>
+      </div>
+      <div class="sender-tag" id="msg-sender-tag">From Rupam to Rishika 💕</div>
+      <div class="message-box" id="msg-display">Tap the button below to get your love message! 💕</div>
+      <button class="btn btn-primary btn-full" onclick="newMessage()">✨ Get Today's Message</button>
+    </div>
+
+    <div class="card">
+      <div class="card-title">🌹 Sweet Nothings</div>
+      <p class="section-sub">Little reminders of how much you two mean to each other</p>
+      <div id="sweet-list"></div>
+      <button class="btn btn-primary btn-full" onclick="newSweet()">🌹 Another One</button>
+    </div>
+  </div>
+
+  <!-- ══ REACTIONS PAGE ══ -->
+  <div class="page" id="page-reactions">
+    <div class="card">
+      <div class="card-title">😘 Send a Feeling</div>
+      <div class="who-toggle">
+        <button class="who-btn active" onclick="switchWhoReaction('R', this)">💙 Rupam</button>
+        <button class="who-btn" onclick="switchWhoReaction('Ri', this)">🌸 Rishika</button>
+      </div>
+      <p class="section-sub">Tap what you feel right now!</p>
+      <div class="reaction-grid">
+        <div class="reaction-card reaction-miss" onclick="sendReaction('miss', '🥺', 'Missing you')">
+          <span class="r-emoji">🥺</span>
+          <span class="r-label">Missing You</span>
+          <span class="r-count" id="cnt-miss">0</span>
+        </div>
+        <div class="reaction-card reaction-love" onclick="sendReaction('love', '❤️', 'I Love You')">
+          <span class="r-emoji">❤️</span>
+          <span class="r-label">I Love You</span>
+          <span class="r-count" id="cnt-love">0</span>
+        </div>
+        <div class="reaction-card reaction-kiss" onclick="sendReaction('kiss', '😘', 'Sending a Kiss')">
+          <span class="r-emoji">😘</span>
+          <span class="r-label">Sending Kiss</span>
+          <span class="r-count" id="cnt-kiss">0</span>
+        </div>
+        <div class="reaction-card reaction-naughty" onclick="sendReaction('naughty', '🔥', 'Thinking of You 😏')">
+          <span class="r-emoji">🔥</span>
+          <span class="r-label">Thinking of you 😏</span>
+          <span class="r-count" id="cnt-naughty">0</span>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">💬 Feeling Log</div>
+      <div class="reaction-log" id="reaction-log">
+        <div class="empty-state">
+          <div class="es-icon">🌸</div>
+          <p>No feelings sent yet — tap a button above! 💕</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ MOOD PAGE ══ -->
+  <div class="page" id="page-mood">
+    <div class="card">
+      <div class="card-title">🌸 How Are You Feeling?</div>
+      <div class="who-toggle">
+        <button class="who-btn active" onclick="switchWhoMood('R', this)">💙 Rupam</button>
+        <button class="who-btn" onclick="switchWhoMood('Ri', this)">🌸 Rishika</button>
+      </div>
+      <div class="mood-grid">
+        <button class="mood-btn" onclick="selectMood('😍', 'In Love')"><span class="mood-emoji">😍</span><span class="mood-label">In Love</span></button>
+        <button class="mood-btn" onclick="selectMood('😊', 'Happy')"><span class="mood-emoji">😊</span><span class="mood-label">Happy</span></button>
+        <button class="mood-btn" onclick="selectMood('🥺', 'Missing You')"><span class="mood-emoji">🥺</span><span class="mood-label">Missing</span></button>
+        <button class="mood-btn" onclick="selectMood('😴', 'Tired')"><span class="mood-emoji">😴</span><span class="mood-label">Tired</span></button>
+        <button class="mood-btn" onclick="selectMood('😢', 'Sad')"><span class="mood-emoji">😢</span><span class="mood-label">Sad</span></button>
+        <button class="mood-btn" onclick="selectMood('🥰', 'Loved')"><span class="mood-emoji">🥰</span><span class="mood-label">Loved</span></button>
+      </div>
+      <textarea class="mood-note" id="mood-note-input" placeholder="Write a little note to Rishika / Rupam... 💕" rows="3"></textarea>
+      <button class="btn btn-primary btn-full" onclick="saveMood()">💾 Save My Mood</button>
+    </div>
+    <div class="card">
+      <div class="card-title">📖 Mood Journal</div>
+      <div class="mood-history" id="mood-history">
+        <div class="empty-state">
+          <div class="es-icon">🌸</div>
+          <p>No moods logged yet. Share how you feel! 💕</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ QUIZ PAGE ══ -->
+  <div class="page" id="page-quiz">
+    <div class="card" id="quiz-card">
+      <div class="card-title">❓ How Well Do You Know Each Other?</div>
+      <div class="quiz-progress" id="quiz-progress"></div>
+      <div id="quiz-inner">
+        <p style="text-align:center;color:var(--text-soft);padding:20px 0;">
+          <span style="font-size:2rem;">💕</span><br><br>
+          Let's see how well Rupam & Rishika know each other!<br><br>
+        </p>
+        <button class="btn btn-primary btn-full" onclick="startQuiz()">💕 Start Quiz</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ DATES PAGE ══ -->
+  <div class="page" id="page-dates">
+    <div class="card">
+      <div class="card-title">💍 Anniversary Countdown</div>
+      <label style="font-size:0.8rem;color:var(--text-soft);display:block;margin-bottom:4px;">Our Anniversary / Together Since:</label>
+      <input type="date" class="anniversary-input" id="anni-input" onchange="updateCountdown()">
+      <div class="countdown-grid" id="countdown-grid" style="display:none">
+        <div class="countdown-block"><div class="countdown-num" id="cd-days">0</div><div class="countdown-label">Days</div></div>
+        <div class="countdown-block"><div class="countdown-num" id="cd-hours">0</div><div class="countdown-label">Hours</div></div>
+        <div class="countdown-block"><div class="countdown-num" id="cd-mins">0</div><div class="countdown-label">Mins</div></div>
+        <div class="countdown-block"><div class="countdown-num" id="cd-secs">0</div><div class="countdown-label">Secs</div></div>
+      </div>
+      <p id="cd-msg" style="text-align:center;color:var(--text-soft);font-size:0.85rem;margin-top:8px;"></p>
+    </div>
+
+    <div class="card">
+      <div class="card-title">🗓️ Special Dates</div>
+      <p class="section-sub">Keep track of your important moments together</p>
+      <div id="dates-list"></div>
+      <button class="show-add-btn" onclick="toggleAddDate()">
+        <span>＋</span> Add a Special Date
+      </button>
+      <div class="add-date-form" id="add-date-form" style="display:none">
+        <input type="text" id="date-name" placeholder="Event name (e.g. First Date 💕)">
+        <input type="date" id="date-val">
+        <select id="date-icon">
+          <option value="💕">💕 Love</option>
+          <option value="🎂">🎂 Birthday</option>
+          <option value="💍">💍 Anniversary</option>
+          <option value="🌹">🌹 Special</option>
+          <option value="✈️">✈️ Trip</option>
+          <option value="🎉">🎉 Celebration</option>
+        </select>
+        <button class="btn btn-primary" onclick="addDate()">Add Date</button>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ── STATE ──
+let currentWho = 'R'; // R = Rupam, Ri = Rishika
+let currentWhoReaction = 'R';
+let currentWhoMood = 'R';
+let selectedMood = null;
+let reactionCounts = { miss: 0, love: 0, kiss: 0, naughty: 0 };
+let reactionLog = [];
+let moodHistory = [];
+let specialDates = [];
+let quizState = { q: 0, score: 0, answered: false };
+let addDateVisible = false;
+
+// ── LOAD ──
+function load() {
+  const r = k => { try { return JSON.parse(localStorage.getItem(k)); } catch(e) { return null; } };
+  reactionCounts = r('rc') || { miss: 0, love: 0, kiss: 0, naughty: 0 };
+  reactionLog = r('rl') || [];
+  moodHistory = r('mh') || [];
+  specialDates = r('sd') || [];
+  const ann = localStorage.getItem('anni');
+  if (ann) { document.getElementById('anni-input').value = ann; updateCountdown(); }
+  updateReactionCounts();
+  renderReactionLog();
+  renderMoodHistory();
+  renderDates();
+  updateHeaderDate();
+}
+
+function save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch(e) {} }
+
+// ── HEADER ──
+function updateHeaderDate() {
+  const d = new Date();
+  const opts = { weekday: 'long', month: 'long', day: 'numeric' };
+  document.getElementById('header-date').textContent = '💕 ' + d.toLocaleDateString('en-IN', opts);
+}
+
+// ── NAVIGATION ──
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  event.currentTarget.classList.add('active');
+}
+
+// ── WHO TOGGLES ──
+function switchWho(who, btn) {
+  currentWho = who;
+  btn.parentElement.querySelectorAll('.who-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const tag = document.getElementById('msg-sender-tag');
+  if (who === 'R') tag.textContent = 'From Rupam to Rishika 💕';
+  else tag.textContent = 'From Rishika to Rupam 💙';
+}
+function switchWhoReaction(who, btn) {
+  currentWhoReaction = who;
+  btn.parentElement.querySelectorAll('.who-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+function switchWhoMood(who, btn) {
+  currentWhoMood = who;
+  btn.parentElement.querySelectorAll('.who-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+// ── MESSAGES ──
+const ruMessages = [
+  "Rishika, every morning I wake up grateful that you exist in my world. You're my sunshine on the cloudiest days. 🌟",
+  "Rishika, the way you laugh is my favourite sound in the entire universe. I could listen to it forever. 💕",
+  "Every time I hold your hand, Rishika, I know I'm exactly where I'm meant to be. 🌹",
+  "You make the ordinary feel extraordinary, Rishika. With you, even silence is beautiful. 💫",
+  "I don't need a thousand words to say I love you — just your name: Rishika. That's enough. 💌",
+  "Rishika, I keep falling in love with you again every single day. And I never want to stop. 💞",
+  "When I imagine my future, you're in every single chapter of it, Rishika. 📖💕",
+  "You're not just my girlfriend, Rishika — you're my calm in the chaos. My home. 🏡❤️",
+  "Rishika, loving you is the easiest and most wonderful thing I've ever done. 🌸",
+  "I think about you constantly, Rishika. Even right now, as you read this. 😊💕",
+];
+const riMessages = [
+  "Rupam, you have this magical way of making me feel safe just by being near me. I love you. 💙",
+  "Every time you smile at me, Rupam, I forget everything else. Just you. Just that smile. 🌟",
+  "Rupam, I used to wonder what real love felt like. And then there was you. 💞",
+  "You're my person, Rupam. The one I want to tell everything to, no matter how big or small. 🌸",
+  "I love how you understand me even when I can't find the words, Rupam. That's our magic. ✨",
+  "Rupam, with you I feel like the best version of myself. You bring out my light. 💛",
+  "Even the boring days are my favourite days when I spend them with you, Rupam. 💕",
+  "Rupam, I'm so lucky that out of everyone in this world, it's you who loves me. 🥺💙",
+  "You hold my heart, Rupam — gently, perfectly, completely. Thank you. 🌹",
+  "I could write a thousand love letters, Rupam, and they'd all say the same thing: you're it for me. 💌",
+];
+let msgIdx = Math.floor(Math.random() * 10);
+function newMessage() {
+  const pool = currentWho === 'R' ? ruMessages : riMessages;
+  const box = document.getElementById('msg-display');
+  box.style.opacity = 0;
+  setTimeout(() => {
+    msgIdx = (msgIdx + 1) % pool.length;
+    box.textContent = pool[msgIdx];
+    box.style.opacity = 1;
+  }, 200);
+  box.style.transition = 'opacity 0.2s';
+}
+
+const sweetMessages = [
+  "💙 Rupam thinks: "My favourite part of the day is talking to you."",
+  "🌸 Rishika feels: "Being with you feels like coming home."",
+  "💕 Together: Every little moment with you is a treasure.",
+  "💙 Rupam says: "I'd choose you, over and over, in every lifetime."",
+  "🌸 Rishika whispers: "You make my heart feel full in the most beautiful way."",
+  "💕 A shared truth: Some things don't need words — just a look, and you two understand.",
+  "💙 Rupam admits: "I get butterflies every time you text me, even now."",
+  "🌸 Rishika knows: "With Rupam, I never have to pretend to be anything other than myself."",
+  "💕 Both of you: Your love story is still being written — and every page is beautiful.",
+];
+let sweetIdx = 0;
+function newSweet() {
+  const el = document.getElementById('sweet-list');
+  sweetIdx = (sweetIdx + 1) % sweetMessages.length;
+  el.innerHTML = `<div class="message-box" style="font-size:0.9rem;margin-bottom:0">${sweetMessages[sweetIdx]}</div>`;
+}
+
+// ── REACTIONS ──
+function sendReaction(type, emoji, label) {
+  reactionCounts[type] = (reactionCounts[type] || 0) + 1;
+  const who = currentWhoReaction === 'R' ? 'Rupam' : 'Rishika';
+  const to  = currentWhoReaction === 'R' ? 'Rishika' : 'Rupam';
+  reactionLog.unshift({ type, emoji, label, who, to, time: new Date().toISOString() });
+  save('rc', reactionCounts); save('rl', reactionLog);
+  updateReactionCounts();
+  renderReactionLog();
+  showToast(`${emoji} ${who} sent "${label}" to ${to}!`);
+  floatHeart(emoji, event);
+  // Reaction-specific message
+  const msgs = {
+    miss: `${to}, ${who} is missing you so much right now! 🥺`,
+    love: `${to}, ${who} loves you with everything! ❤️`,
+    kiss: `${to}, ${who} is sending you a warm kiss! 😘`,
+    naughty: `${to}, ${who} is thinking of you... 😏🔥`,
+  };
+  setTimeout(() => showToast(msgs[type]), 1800);
+}
+function updateReactionCounts() {
+  ['miss','love','kiss','naughty'].forEach(t => {
+    document.getElementById('cnt-'+t).textContent = reactionCounts[t] || 0;
+  });
+}
+function renderReactionLog() {
+  const el = document.getElementById('reaction-log');
+  if (!reactionLog.length) {
+    el.innerHTML = '<div class="empty-state"><div class="es-icon">🌸</div><p>No feelings sent yet!</p></div>';
+    return;
+  }
+  el.innerHTML = reactionLog.slice(0, 20).map(r => {
+    const t = new Date(r.time);
+    const ts = t.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' }) + ', ' +
+               t.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' });
+    return `<div class="reaction-log-item">
+      <span class="rl-emoji">${r.emoji}</span>
+      <div class="rl-info">
+        <div class="rl-who">${r.who} → ${r.to}</div>
+        <div>${r.label}</div>
+        <div class="rl-time">${ts}</div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ── MOOD ──
+function selectMood(emoji, label) {
+  selectedMood = { emoji, label };
+  document.querySelectorAll('.mood-btn').forEach(b => b.classList.remove('selected'));
+  event.currentTarget.classList.add('selected');
+}
+function saveMood() {
+  if (!selectedMood) { showToast('Please pick a mood first! 🌸'); return; }
+  const who = currentWhoMood === 'R' ? 'Rupam' : 'Rishika';
+  const note = document.getElementById('mood-note-input').value.trim();
+  moodHistory.unshift({ ...selectedMood, who, note, time: new Date().toISOString() });
+  save('mh', moodHistory);
+  renderMoodHistory();
+  showToast(`${selectedMood.emoji} ${who}'s mood saved! 💕`);
+  document.getElementById('mood-note-input').value = '';
+  document.querySelectorAll('.mood-btn').forEach(b => b.classList.remove('selected'));
+  selectedMood = null;
+}
+function renderMoodHistory() {
+  const el = document.getElementById('mood-history');
+  if (!moodHistory.length) {
+    el.innerHTML = '<div class="empty-state"><div class="es-icon">🌸</div><p>No moods yet!</p></div>';
+    return;
+  }
+  el.innerHTML = moodHistory.slice(0, 15).map(m => {
+    const t = new Date(m.time);
+    const ts = t.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }) + ' ' +
+               t.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+    return `<div class="mood-entry">
+      <span class="mood-entry-emoji">${m.emoji}</span>
+      <div class="mood-entry-info">
+        <div class="mood-entry-who">${m.who} — ${m.label}</div>
+        ${m.note ? `<div class="mood-entry-note">"${m.note}"</div>` : ''}
+      </div>
+      <div class="mood-entry-time">${ts}</div>
+    </div>`;
+  }).join('');
+}
+
+// ── QUIZ ──
+const quizQuestions = [
+  { q: "According to Rupam, what is Rishika's best quality?", opts: ["Her laugh 😂", "Her kindness 🌸", "Her eyes ✨", "Her strength 💪"], a: 1 },
+  { q: "What does Rishika love most about Rupam?", opts: ["His smile 😊", "How he listens 👂", "His hugs 🤗", "His voice 🎵"], a: 2 },
+  { q: "If Rupam & Rishika could go anywhere together, where would it be?", opts: ["Paris 🗼", "Maldives 🌊", "Mountains ⛰️", "Hometown 🏡"], a: 1 },
+  { q: "Which word best describes Rupam & Rishika's relationship?", opts: ["Passionate 🔥", "Gentle 🌸", "Adventurous 🏕️", "Soulmates 💞"], a: 3 },
+  { q: "What is Rishika's favourite way to spend time with Rupam?", opts: ["Watching movies 🎬", "Long calls 📞", "Going for walks 🚶", "Cooking together 🍳"], a: 1 },
+  { q: "How does Rupam usually show love to Rishika?", opts: ["Sweet messages 💌", "Surprise gifts 🎁", "Quality time ⏰", "Acts of service 🛠️"], a: 0 },
+  { q: "What's Rupam & Rishika's most used emoji to each other?", opts: ["❤️", "😘", "💕", "🥺"], a: 2 },
+  { q: "If Rishika could give Rupam one superpower, what would it be?", opts: ["Teleportation 🚀", "Mind-reading 🧠", "Time-stopping ⏸️", "Super strength 💪"], a: 0 },
+];
+function startQuiz() {
+  quizState = { q: 0, score: 0, answered: false };
+  renderQuiz();
+}
+function renderQuiz() {
+  const qs = quizQuestions;
+  const si = quizState;
+  const prog = Array.from({ length: qs.length }, (_, i) =>
+    `<div class="quiz-dot ${i < si.q ? 'done' : i === si.q ? 'current' : ''}"></div>`
+  ).join('');
+  document.getElementById('quiz-progress').innerHTML = prog;
+  if (si.q >= qs.length) {
+    const pct = Math.round((si.score / qs.length) * 100);
+    document.getElementById('quiz-inner').innerHTML = `
+      <div style="text-align:center;padding:10px 0">
+        <p style="font-size:1rem;color:var(--text-soft)">Quiz Complete! 💕</p>
+        <div class="quiz-score-display">${si.score}/${qs.length}</div>
+        <p style="color:var(--text-soft);font-size:0.85rem;margin-bottom:14px">
+          ${pct >= 80 ? "Rupam & Rishika are totally in sync! 💞" :
+            pct >= 50 ? "You know each other pretty well! Keep talking 💕" :
+            "More date nights needed! 🌹 Keep learning each other!"}
+        </p>
+        <button class="btn btn-primary btn-full" onclick="startQuiz()">🔄 Play Again</button>
+      </div>`;
+    return;
+  }
+  const q = qs[si.q];
+  document.getElementById('quiz-inner').innerHTML = `
+    <p class="quiz-question">Q${si.q + 1}. ${q.q}</p>
+    <div class="quiz-options">
+      ${q.opts.map((o, i) => `<button class="quiz-opt" onclick="answerQuiz(${i})">${o}</button>`).join('')}
+    </div>`;
+}
+function answerQuiz(i) {
+  if (quizState.answered) return;
+  quizState.answered = true;
+  const q = quizQuestions[quizState.q];
+  const opts = document.querySelectorAll('.quiz-opt');
+  opts.forEach((btn, idx) => {
+    if (idx === q.a) btn.classList.add('correct');
+    else if (idx === i && i !== q.a) btn.classList.add('wrong');
+    btn.onclick = null;
+  });
+  if (i === q.a) { quizState.score++; showToast('✅ Correct! 💕'); }
+  else showToast('❌ Not quite! The answer is highlighted 🌸');
+  setTimeout(() => {
+    quizState.q++;
+    quizState.answered = false;
+    renderQuiz();
+  }, 1600);
+}
+
+// ── COUNTDOWN ──
+let cdTimer;
+function updateCountdown() {
+  const val = document.getElementById('anni-input').value;
+  if (!val) return;
+  localStorage.setItem('anni', val);
+  clearInterval(cdTimer);
+  document.getElementById('countdown-grid').style.display = 'grid';
+  function tick() {
+    const start = new Date(val);
+    const now = new Date();
+    const diff = now - start;
+    if (diff < 0) {
+      const absDiff = Math.abs(diff);
+      const d = Math.floor(absDiff/86400000);
+      document.getElementById('cd-msg').textContent = `💕 ${d} days until your next anniversary!`;
+      document.getElementById('cd-days').textContent = d;
+      document.getElementById('cd-hours').textContent = Math.floor((absDiff%86400000)/3600000);
+      document.getElementById('cd-mins').textContent = Math.floor((absDiff%3600000)/60000);
+      document.getElementById('cd-secs').textContent = Math.floor((absDiff%60000)/1000);
+    } else {
+      const secs = Math.floor(diff/1000);
+      const mins = Math.floor(secs/60);
+      const hours = Math.floor(mins/60);
+      const days = Math.floor(hours/24);
+      document.getElementById('cd-days').textContent = days;
+      document.getElementById('cd-hours').textContent = hours % 24;
+      document.getElementById('cd-mins').textContent = mins % 60;
+      document.getElementById('cd-secs').textContent = secs % 60;
+      document.getElementById('cd-msg').textContent = `💕 Rupam & Rishika have been together for ${days} days! 🌹`;
+    }
+  }
+  tick();
+  cdTimer = setInterval(tick, 1000);
+}
+
+// ── SPECIAL DATES ──
+function toggleAddDate() {
+  addDateVisible = !addDateVisible;
+  document.getElementById('add-date-form').style.display = addDateVisible ? 'flex' : 'none';
+}
+function addDate() {
+  const name = document.getElementById('date-name').value.trim();
+  const val = document.getElementById('date-val').value;
+  const icon = document.getElementById('date-icon').value;
+  if (!name || !val) { showToast('Please fill in both fields! 🌸'); return; }
+  specialDates.push({ name, val, icon });
+  save('sd', specialDates);
+  renderDates();
+  document.getElementById('date-name').value = '';
+  document.getElementById('date-val').value = '';
+  toggleAddDate();
+  showToast(`${icon} "${name}" added! 💕`);
+}
+function renderDates() {
+  const el = document.getElementById('dates-list');
+  if (!specialDates.length) {
+    el.innerHTML = '<div class="empty-state"><div class="es-icon">📅</div><p>No special dates added yet!</p></div>';
+    return;
+  }
+  const now = new Date(); now.setHours(0,0,0,0);
+  el.innerHTML = specialDates.map((d, i) => {
+    const dt = new Date(d.val); dt.setHours(0,0,0,0);
+    const diff = Math.round((dt - now) / 86400000);
+    let dayStr = diff === 0 ? '🎉 Today!' : diff > 0 ? `in ${diff} days` : `${Math.abs(diff)} days ago`;
+    return `<div class="date-item">
+      <span class="di-icon">${d.icon}</span>
+      <div class="di-info">
+        <div class="di-name">${d.name}</div>
+        <div class="di-date">${new Date(d.val).toLocaleDateString('en-IN', { day:'numeric', month:'long', year:'numeric' })}</div>
+      </div>
+      <div>
+        <div class="di-days">${dayStr}</div>
+        <div style="text-align:right;margin-top:4px">
+          <button onclick="removeDate(${i})" style="background:none;border:none;cursor:pointer;font-size:0.75rem;color:var(--text-soft)">✕</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+function removeDate(i) {
+  specialDates.splice(i, 1);
+  save('sd', specialDates);
+  renderDates();
+}
+
+// ── TOAST ──
+let toastTimer;
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+// ── FLOAT HEARTS ──
+function floatHeart(emoji, ev) {
+  const el = document.createElement('div');
+  el.className = 'heart-float';
+  el.textContent = emoji;
+  el.style.left = (ev.clientX - 12) + 'px';
+  el.style.top = (ev.clientY - 12) + 'px';
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 1300);
+}
+
+// ── INIT ──
+window.onload = () => { load(); newSweet(); };
+</script>
+</body>
+</html>
